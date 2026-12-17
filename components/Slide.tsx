@@ -1,8 +1,12 @@
+import FloatingTitle from "./FloatingTitle";
+
 interface SlideProps {
   number: number;
   label?: string;
   title?: string;
   variant?: "title" | "content" | "section" | "qa";
+  overflowVisible?: boolean;
+  rightSlot?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -11,7 +15,6 @@ const idx = (n: number) => String(n).padStart(2, "0");
 /* ── SHARED CHROME ─────────────────────────────────────────────────── */
 
 function TopBar({ n, label, light }: { n: number; label?: string; light?: boolean }) {
-  const color = light ? "rgba(0,0,0,0.3)" : "rgba(255,255,255,0.2)";
   const divider = light ? "rgba(0,0,0,0.08)" : "rgba(255,255,255,0.06)";
   return (
     <div
@@ -58,7 +61,6 @@ function TitleSlide({ number, label, title, children }: SlideProps) {
       className="slide relative min-h-screen flex flex-col px-8 md:px-16 lg:px-24 py-12 overflow-hidden"
       style={{ background: "#1c1b18" }}
     >
-      {/* Faint grid texture */}
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -67,38 +69,17 @@ function TitleSlide({ number, label, title, children }: SlideProps) {
         }}
         aria-hidden
       />
-
-      {/* Slide index */}
+      {title && <FloatingTitle text={title} />}
       <span
-        className="text-[11px] font-medium tracking-[0.25em] uppercase fade-up"
+        className="relative z-10 text-[11px] font-medium tracking-[0.25em] uppercase"
         style={{ color: "rgba(255,255,255,0.2)", fontFamily: "var(--font-body)" }}
       >
         {idx(number)}
       </span>
-
-      {/* Main content */}
-      <div className="flex-1 flex flex-col justify-center max-w-5xl relative z-10">
-        <div className="accent-mark mb-8 fade-up" style={{ animationDelay: "0.05s" }} />
-        <h1
-          className="fade-up"
-          style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(3.5rem, 9vw, 9.5rem)",
-            lineHeight: 0.93,
-            letterSpacing: "-0.03em",
-            color: "#f0efe8",
-            fontWeight: 400,
-            animationDelay: "0.1s",
-          }}
-        >
-          {title}
-        </h1>
-        <div className="mt-10 fade-up" style={{ animationDelay: "0.2s" }}>
-          {children}
-        </div>
+      <div className="relative z-10 flex-1 flex flex-col justify-end max-w-lg pb-2">
+        <div className="accent-mark mb-5" />
+        <div>{children}</div>
       </div>
-
-      <BottomBar n={number} label={label} />
     </section>
   );
 }
@@ -111,14 +92,12 @@ function SectionSlide({ number, label, title, children }: SlideProps) {
       className="slide relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-8"
       style={{ background: "#f5f4ef" }}
     >
-      {/* Ghost number */}
       <div
         className="ghost-index ghost-index--light absolute inset-0 flex items-center justify-center"
         aria-hidden
       >
         {idx(number)}
       </div>
-
       <div className="relative z-10 text-center fade-up">
         <span
           className="block text-[11px] font-semibold tracking-[0.35em] uppercase mb-5"
@@ -147,7 +126,6 @@ function SectionSlide({ number, label, title, children }: SlideProps) {
           </p>
         )}
       </div>
-
       <span
         className="absolute bottom-8 right-8 text-[11px]"
         style={{ color: "rgba(0,0,0,0.2)", fontFamily: "var(--font-body)" }}
@@ -158,22 +136,23 @@ function SectionSlide({ number, label, title, children }: SlideProps) {
   );
 }
 
-/* ── Q&A / FINAL SLIDE ─────────────────────────────────────────────── */
+/* ── Q&A SLIDE ─────────────────────────────────────────────────────── */
 
-function QASlide({ number, label, title, children }: SlideProps) {
+function QASlide({ number, label, title, rightSlot, children }: SlideProps) {
   return (
     <section
       className="slide relative min-h-screen flex flex-col px-8 md:px-16 lg:px-24 py-12 overflow-hidden"
       style={{ background: "#f5f4ef" }}
     >
-      {/* Ghost text decoration */}
-      <div
-        className="ghost-index ghost-index--light absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4"
-        style={{ fontSize: "clamp(220px, 42vw, 500px)" }}
-        aria-hidden
-      >
-        ?
-      </div>
+      {!rightSlot && (
+        <div
+          className="ghost-index ghost-index--light absolute right-0 bottom-0 translate-x-1/4 translate-y-1/4"
+          style={{ fontSize: "clamp(220px, 42vw, 500px)" }}
+          aria-hidden
+        >
+          ?
+        </div>
+      )}
 
       <span
         className="text-[11px] font-medium tracking-[0.25em] uppercase fade-up"
@@ -182,63 +161,126 @@ function QASlide({ number, label, title, children }: SlideProps) {
         {idx(number)}
       </span>
 
-      <div className="flex-1 flex flex-col justify-center max-w-4xl relative z-10">
-        <div className="accent-mark mb-8 fade-up" style={{ animationDelay: "0.05s" }} />
-        <h2
-          className="fade-up"
+      <div
+        style={{
+          display: "flex",
+          gap: "3rem",
+          flex: 1,
+          minHeight: 0,
+          alignItems: "stretch",
+        }}
+      >
+        {/* Left — text */}
+        <div
           style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(3.5rem, 9vw, 9rem)",
-            lineHeight: 0.93,
-            letterSpacing: "-0.03em",
-            color: "#0c0c0c",
-            fontWeight: 400,
-            animationDelay: "0.1s",
+            width: rightSlot ? "44%" : "100%",
+            flexShrink: 0,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
+            position: "relative",
+            zIndex: 10,
           }}
         >
-          {title ?? "Questions?"}
-        </h2>
-        <div className="mt-10 fade-up" style={{ animationDelay: "0.2s" }}>
-          {children}
+          <div className="accent-mark mb-8 fade-up" style={{ animationDelay: "0.05s" }} />
+          <h2
+            className="fade-up"
+            style={{
+              fontFamily:    "var(--font-display)",
+              fontSize:      "clamp(3.5rem, 9vw, 9rem)",
+              lineHeight:    0.93,
+              letterSpacing: "-0.03em",
+              color:         "#0c0c0c",
+              fontWeight:    400,
+              animationDelay: "0.1s",
+            }}
+          >
+            {title ?? "Questions?"}
+          </h2>
+          <div className="mt-10 fade-up" style={{ animationDelay: "0.2s" }}>
+            {children}
+          </div>
         </div>
+
+        {/* Right — slot */}
+        {rightSlot && (
+          <div style={{ flex: 1, position: "relative" }}>
+            {rightSlot}
+          </div>
+        )}
       </div>
 
-      <BottomBar n={number} label={label} light />
     </section>
   );
 }
 
 /* ── CONTENT SLIDE (default) ───────────────────────────────────────── */
 
-function ContentSlide({ number, label, title, children }: SlideProps) {
+function ContentSlide({ number, label, title, overflowVisible, rightSlot, children }: SlideProps) {
   return (
     <section
-      className="slide relative min-h-screen flex flex-col px-8 md:px-16 lg:px-24 py-12 overflow-hidden"
-      style={{ background: "#1c1b18" }}
+      className="slide relative min-h-screen flex flex-col px-8 md:px-16 lg:px-24 py-12"
+      style={{ background: "#1c1b18", overflow: overflowVisible ? "visible" : "hidden" }}
     >
       <TopBar n={number} label={label} />
 
-      {title && (
-        <h2
-          className="fade-up mb-8 max-w-3xl"
+      {/* Two-column body */}
+      <div
+        style={{
+          display: "flex",
+          gap: "3rem",
+          flex: 1,
+          minHeight: 0,
+          alignItems: "stretch",
+        }}
+      >
+        {/* Left — title + content */}
+        <div
           style={{
-            fontFamily: "var(--font-display)",
-            fontSize: "clamp(2rem, 4.5vw, 4.5rem)",
-            lineHeight: 1.05,
-            letterSpacing: "-0.025em",
-            color: "#f0efe8",
-            fontWeight: 400,
+            width: rightSlot ? "44%" : "100%",
+            flexShrink: 0,
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "center",
           }}
         >
-          {title}
-        </h2>
-      )}
+          {title && (
+            <h2
+              className="fade-up"
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "clamp(1.8rem, 3.8vw, 4rem)",
+                lineHeight: 1.05,
+                letterSpacing: "-0.025em",
+                color: "#f0efe8",
+                fontWeight: 400,
+                marginBottom: "1.5rem",
+              }}
+            >
+              {title}
+            </h2>
+          )}
+          <div
+            className="fade-up"
+            style={{ animationDelay: "0.1s", flex: 1, display: "flex", flexDirection: "column" }}
+          >
+            {children}
+          </div>
+        </div>
 
-      <div className="flex-1 fade-up" style={{ animationDelay: "0.1s" }}>
-        {children}
+        {/* Right — image / card slot */}
+        <div
+          style={{
+            flex: 1,
+            position: "relative",
+            overflow: overflowVisible ? "visible" : "hidden",
+            borderRadius: rightSlot ? "4px" : 0,
+          }}
+        >
+          {rightSlot}
+        </div>
       </div>
 
-      <BottomBar n={number} />
     </section>
   );
 }

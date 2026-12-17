@@ -144,3 +144,24 @@ body {
 .fade-up {
   animation: fadeUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
+
+/* ── Pipe water flow (downward — data center → reservoir) ───────── */
+/* Delta must equal one dash period (14+22=36) for a seamless loop  */
+@keyframes flowPipe {
+  from { stroke-dashoffset: 36; }
+  to   { stroke-dashoffset: 0; }
+}
+.pipe-flow {
+  animation: flowPipe 0.55s linear infinite;
+}
+
+/* ── Floating water drops ────────────────────────────────────────── */
+@keyframes floatDrop {
+  0%   { transform: translateY(0px) rotate(-5deg); opacity: 0.8; }
+  50%  { transform: translateY(-12px) rotate(5deg); opacity: 1; }
+  100% { transform: translateY(0px) rotate(-5deg); opacity: 0.8; }
+}
+.drop { animation: floatDrop 2s ease-in-out infinite; }
+.drop:nth-child(2) { animation-delay: 0.4s; }
+.drop:nth-child(3) { animation-delay: 0.8s; }
+.drop:nth-child(4) { animation-delay: 1.2s; }
