@@ -18,6 +18,21 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "AI Is Not Bad — A Hot Take",
   description: "A comprehensive, peer-reviewed, data-driven analysis.",
+  openGraph: {
+    title: "AI Is Not Bad — A Hot Take",
+    description: "A comprehensive, peer-reviewed, data-driven analysis.",
+    images: [{ url: "/handhsake.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Is Not Bad — A Hot Take",
+    description: "A comprehensive, peer-reviewed, data-driven analysis.",
+    images: ["/handhsake.jpg"],
+  },
+  icons: {
+    icon: "/handhsake.jpg",
+    apple: "/handhsake.jpg",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

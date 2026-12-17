@@ -40,7 +40,24 @@ export default function Presentation() {
       </Slide>
 
       {/* ─── 02 · AGENDA ──────────────────────────────────────────── */}
-      <Slide number={2} label="Agenda">
+      <Slide
+        number={2}
+        label="Agenda"
+        rightSlot={
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ position: "relative", width: "75%", height: "65%", borderRadius: "8px", overflow: "hidden" }}>
+              <Image
+                src="/handhsake.jpg"
+                alt="Handshake"
+                fill
+                sizes="40vw"
+                quality={90}
+                style={{ objectFit: "cover" }}
+              />
+            </div>
+          </div>
+        }
+      >
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <h2 className="fade-up" style={h2Style}>The Problem Statement</h2>
           <ul className="mb-10">
@@ -354,15 +371,19 @@ export default function Presentation() {
         number={11}
         label="Before"
         rightSlot={
-          <Image
-            src="/BBS.jpg"
-            alt="Blue Back Square today"
-            fill
-            sizes="55vw"
-            quality={90}
-            style={{ objectFit: "cover", borderRadius: "4px" }}
-            priority
-          />
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ position: "relative", width: "75%", height: "65%", borderRadius: "8px", overflow: "hidden" }}>
+              <Image
+                src="/BBS.jpg"
+                alt="Blue Back Square today"
+                fill
+                sizes="40vw"
+                quality={90}
+                style={{ objectFit: "cover" }}
+                priority
+              />
+            </div>
+          </div>
         }
       >
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
@@ -381,18 +402,20 @@ export default function Presentation() {
         label="After"
         overflowVisible
         rightSlot={
-          <div style={{ position: "relative", height: "100%", overflow: "visible" }}>
-            <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: "4px" }}>
-              <Image
-                src="/BBSRevised.png"
-                alt="Blue Back Square after the data center initiative"
-                fill
-                sizes="55vw"
-                quality={90}
-                style={{ objectFit: "cover" }}
-              />
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ position: "relative", width: "75%", height: "65%", borderRadius: "8px", overflow: "visible" }}>
+              <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: "8px" }}>
+                <Image
+                  src="/BBSRevised.png"
+                  alt="Blue Back Square after the data center initiative"
+                  fill
+                  sizes="40vw"
+                  quality={90}
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+              <HoseSegment edge="bottom" />
             </div>
-            <HoseSegment edge="bottom" />
           </div>
         }
       >
@@ -413,18 +436,20 @@ export default function Presentation() {
         label="The Source"
         overflowVisible
         rightSlot={
-          <div style={{ position: "relative", height: "100%", overflow: "visible" }}>
-            <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: "4px" }}>
-              <Image
-                src="/weharez.jpg"
-                alt="West Hartford Reservoir"
-                fill
-                sizes="55vw"
-                quality={90}
-                style={{ objectFit: "cover" }}
-              />
+          <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <div style={{ position: "relative", width: "75%", height: "65%", borderRadius: "8px", overflow: "visible" }}>
+              <div style={{ position: "absolute", inset: 0, overflow: "hidden", borderRadius: "8px" }}>
+                <Image
+                  src="/weharez.jpg"
+                  alt="West Hartford Reservoir"
+                  fill
+                  sizes="40vw"
+                  quality={90}
+                  style={{ objectFit: "cover" }}
+                />
+              </div>
+              <HoseSegment edge="top" />
             </div>
-            <HoseSegment edge="top" />
           </div>
         }
       >
