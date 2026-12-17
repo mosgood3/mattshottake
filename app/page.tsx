@@ -59,7 +59,7 @@ export default function Presentation() {
               Then
             </p>
             <ul>
-              <li className="bullet">Our plan: build more data centers</li>
+              <li className="bullet">Our plan: help build AI</li>
               <li className="bullet">How you can help</li>
             </ul>
           </div>
